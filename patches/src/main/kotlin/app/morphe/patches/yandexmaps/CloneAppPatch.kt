@@ -10,17 +10,17 @@ private lateinit var packageNameOption: Option<String>
 @Suppress("unused")
 val cloneAppPatch = resourcePatch(
     name = "Клонирование приложения",
-    description = "Меняет имя пакета (по умолчанию ru.yandex.yandexmaps.morphe), разрешения и authorities провайдеров для установки рядом с официальными Яндекс Картами.",
+    description = "Добавляет к имени пакета .morphe (или задаёт своё имя), меняет разрешения и authorities провайдеров для установки рядом с официальным приложением.",
     default = false,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
 
     packageNameOption = stringOption(
         key = "packageName",
         default = "Default",
         values = mapOf("Default" to "Default"),
         title = "Имя пакета",
-        description = "Новое имя пакета для клона (Default = ru.yandex.yandexmaps.morphe).",
+        description = "Новое имя пакета для клона (Default = имя пакета приложения с .morphe на конце).",
         required = true,
     ) {
         it == "Default" || it!!.matches(Regex("^[a-z]\\w*(\\.[a-z]\\w*)+$"))

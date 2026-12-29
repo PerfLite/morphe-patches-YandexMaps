@@ -18,3 +18,19 @@ val YANDEX_MAPS_COMPATIBILITY = Compatibility(
         ),
     ),
 )
+
+// Навигатор собран из того же кода, что и Карты.
+val YANDEX_NAVIGATOR_COMPATIBILITY = Compatibility(
+    name = "Яндекс Навигатор",
+    packageName = "ru.yandex.yandexnavi",
+    apkFileType = ApkFileType.APK,
+    appIconColor = 0xFFCC00,
+    targets = listOf(
+        AppTarget(
+            version = "32.1.3",
+            versionCode = 739757570,
+            minSdk = 26,
+            description = "Яндекс Навигатор для Android",
+        ),
+    ),
+)

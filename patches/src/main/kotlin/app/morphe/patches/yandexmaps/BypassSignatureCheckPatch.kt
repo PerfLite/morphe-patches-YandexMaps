@@ -30,7 +30,7 @@ val bypassSignatureCheckPatch = bytecodePatch(
     description = "Отключает проверку подписи APK в Yandex Passport SDK и переключает тип аккаунта для входа без конфликта с другими приложениями Яндекса.",
     default = true,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
 
     execute {
         PassportRuntimeChecksFingerprint.method.addInstructions(
@@ -44,7 +44,7 @@ val bypassSignatureCheckPatch = bytecodePatch(
         PassportAccountTypeFingerprint.method.addInstructions(
             0,
             """
-                const-string v0, "ru.yandex.yandexmaps.pass"
+                const-string v0, "${packageMetadata.packageName}.pass"
                 return-object v0
             """.trimIndent(),
         )

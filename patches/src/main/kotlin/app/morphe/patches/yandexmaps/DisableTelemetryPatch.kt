@@ -381,7 +381,7 @@ val disableTelemetryPatch = bytecodePatch(
     description = "Отключает сбор и отправку данных в AppMetrica, AppsFlyer, Firebase Crashlytics, RuStore Metrics и тихие трекинговые пуши.",
     default = true,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
 
     execute {
         val voidTargets = listOf(

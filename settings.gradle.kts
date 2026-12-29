@@ -21,6 +21,14 @@ plugins {
     id("app.morphe.patches") version "2.1.0-dev.1"
 }
 
+settings {
+    extensions {
+        defaultNamespace = "app.morphe.extension"
+    }
+}
+
+include(":extensions:yandexmaps:stub")
+
 mapOf(
     "morphe-patcher" to "app.morphe:morphe-patcher",
 ).forEach { (libraryPath, libraryName) ->
