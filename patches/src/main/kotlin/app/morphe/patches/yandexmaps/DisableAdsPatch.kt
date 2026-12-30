@@ -25,7 +25,7 @@ val disableAdsPatch = bytecodePatch(
     description = "Отключает георекламу (билборды, брендированные пины, баннеры маршрута и при остановке, промо-объекты) через встроенный механизм подписки и блокирует автоинициализацию Yandex Mobile Ads SDK.",
     default = true,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
 
     execute {
         AdsSubscriptionGatingFingerprint.method.addInstructions(

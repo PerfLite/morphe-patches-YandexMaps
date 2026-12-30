@@ -6,10 +6,10 @@ import org.w3c.dom.Element
 @Suppress("unused")
 val fixSignatureConflictPatch = resourcePatch(
     name = "Исправление конфликта разрешений Яндекса",
-    description = "Удаляет общее разрешение com.yandex.permission.READ_CREDENTIALS и меняет passport_account_type на ru.yandex.yandexmaps.pass для установки и входа без конфликта с другими приложениями Яндекса.",
+    description = "Удаляет общее разрешение com.yandex.permission.READ_CREDENTIALS и меняет passport_account_type на «имя пакета».pass для установки и входа без конфликта с другими приложениями Яндекса.",
     default = true,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
 
     execute {
         document("AndroidManifest.xml").use { document ->
@@ -29,7 +29,7 @@ val fixSignatureConflictPatch = resourcePatch(
             for (i in 0 until strings.length) {
                 val node = strings.item(i) as Element
                 if (node.getAttribute("name") == "passport_account_type") {
-                    node.textContent = "ru.yandex.yandexmaps.pass"
+                    node.textContent = "${packageMetadata.packageName}.pass"
                     break
                 }
             }

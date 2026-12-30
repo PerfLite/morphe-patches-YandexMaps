@@ -79,7 +79,7 @@ val disablePrivacyTrackingPatch = bytecodePatch(
     description = "Блокирует модули AppMetrica для детекта скриншотов, служб Accessibility, синхронизации ID (idsync/identitylight), замеров сети (networkquality/egress), фоновой геолокации AppMetrica, а также трекер физической активности и проверку Root (RootBeer).",
     default = true,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
 
     execute {
         val voidTargets = listOf(

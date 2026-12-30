@@ -2,7 +2,10 @@ package app.morphe.patches.yandexmaps
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/yandexmaps/VpnState;"
 
 private object PassportInitCheckVpnFingerprint : Fingerprint(
     definingClass = "Lcom/yandex/passport/internal/PassportInitialization\$initCheckVpnStatus\$1\$1;",
@@ -26,10 +29,12 @@ private object VpnChallengeActivityOnCreateFingerprint : Fingerprint(
 @Suppress("unused")
 val disableVpnCheckPatch = bytecodePatch(
     name = "Отключение проверки VPN",
-    description = "Отключает фоновую проверку статуса VPN в Yandex Passport SDK и блокировщик VPN (VpnChallengeActivity) в Яндекс Картах.",
+    description = "Отключает фоновую проверку статуса VPN в Yandex Passport SDK и блокировщик VPN (VpnChallengeActivity), а на вопрос приложения о типе сети отвечает, что VPN нет.",
     default = true,
 ) {
-    compatibleWith(YANDEX_MAPS_COMPATIBILITY)
+    compatibleWith(YANDEX_MAPS_COMPATIBILITY, YANDEX_NAVIGATOR_COMPATIBILITY)
+
+    extendWith("extensions/yandexmaps.mpe")
 
     execute {
         PassportInitCheckVpnFingerprint.method.addInstructions(
@@ -56,5 +61,14 @@ val disableVpnCheckPatch = bytecodePatch(
                 return-void
             """.trimIndent(),
         )
+
+        // Остальные места спрашивают систему о типе сети напрямую, часть отправляет ответ на сервер.
+        val replacements = redirectCalls(
+            "Landroid/net/NetworkCapabilities;->hasTransport(I)Z" to
+                "$EXTENSION_CLASS->hasTransport(Landroid/net/NetworkCapabilities;I)Z",
+            "Landroid/net/NetworkCapabilities;->hasCapability(I)Z" to
+                "$EXTENSION_CLASS->hasCapability(Landroid/net/NetworkCapabilities;I)Z",
+        )
+        if (replacements == 0) throw PatchException("NetworkCapabilities.hasTransport() не найден")
     }
 }
