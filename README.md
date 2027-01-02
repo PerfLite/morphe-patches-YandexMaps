@@ -21,7 +21,7 @@
 
 | Файл | Описание | Ссылка |
 |---|---|---|
-| `patches-1.1.0.mpp` | Бандл патчей Morphe для Яндекс Карт и Навигатора | [Скачать](https://github.com/PerfLite/morphe-patches-YandexMaps/releases/latest/download/patches-1.1.0.mpp) |
+| `patches-1.1.1.mpp` | Бандл патчей Morphe для Яндекс Карт и Навигатора | [Скачать](https://github.com/PerfLite/morphe-patches-YandexMaps/releases/latest/download/patches-1.1.1.mpp) |
 
 > Старые версии и список изменений: [Релизы](https://github.com/PerfLite/morphe-patches-YandexMaps/releases)
 
