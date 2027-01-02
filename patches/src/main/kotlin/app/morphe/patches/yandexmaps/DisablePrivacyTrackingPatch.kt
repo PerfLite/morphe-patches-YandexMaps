@@ -53,6 +53,18 @@ private object InternalLocationServiceInitFingerprint : Fingerprint(
     returnType = "V",
 )
 
+private object InternalLocationEventHandlerFingerprint : Fingerprint(
+    definingClass = "Lio/appmetrica/analytics/locationinternal/internal/InternalLocationModuleEntryPoint;",
+    name = "getModuleEventServiceHandlerFactory",
+    parameters = listOf(),
+)
+
+private object InternalLocationExtensionFingerprint : Fingerprint(
+    definingClass = "Lio/appmetrica/analytics/locationinternal/internal/InternalLocationModuleEntryPoint;",
+    name = "getLocationServiceExtension",
+    parameters = listOf(),
+)
+
 private object NetworkQualityServiceInitFingerprint : Fingerprint(
     definingClass = "Lio/appmetrica/analytics/networkquality/internal/NetworkQualityModuleEntryPoint;",
     name = "initServiceSide",
@@ -97,6 +109,21 @@ val disablePrivacyTrackingPatch = bytecodePatch(
 
         voidTargets.forEach { fp ->
             fp.method.addInstructions(0, "return-void")
+        }
+
+        // Без initServiceSide обработчик событий модуля падает на каждом событии. AppMetrica сообщает об этом
+        // новым событием, и процесс :AppMetrica крутится по кругу, пока не кончится память.
+        listOf(
+            InternalLocationEventHandlerFingerprint,
+            InternalLocationExtensionFingerprint,
+        ).forEach { fp ->
+            fp.method.addInstructions(
+                0,
+                """
+                    const/4 p0, 0x0
+                    return-object p0
+                """.trimIndent(),
+            )
         }
 
         RootBeerNativeCheckFingerprint.method.addInstructions(
